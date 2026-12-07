@@ -1,0 +1,13 @@
+{
+  "domain": "countdown_ai",
+  "name": "Countdown AI Card",
+  "version": "1.2.0",
+  "documentation": "https://github.com/hassstas/ha-countdown-ai",
+  "issue_tracker": "https://github.com/hassstas/ha-countdown-ai/issues",
+  "codeowners": ["@hassstas"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "requirements": [],
+  "iot_class": "cloud_polling",
+  "integration_type": "service"
+}

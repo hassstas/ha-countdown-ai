@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cloudflare Workers AI",
+        "description": "Account ID and an API token with Workers AI permission.",
+        "data": { "account_id": "Account ID", "api_token": "API token" }
+      },
+      "reconfigure": {
+        "title": "Update Cloudflare credentials",
+        "data": { "account_id": "Account ID", "api_token": "API token" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid token or missing Workers AI permission",
+      "cannot_connect": "Cannot reach Cloudflare"
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured",
+      "reconfigure_successful": "Credentials updated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Generation settings",
+        "description": "Size applies to FLUX.2 klein only, steps to FLUX.1 schnell only.",
+        "data": {
+          "model": "Model",
+          "width": "Width, px",
+          "height": "Height, px",
+          "steps": "Steps (schnell, 1-8)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cloudflare Workers AI",
+        "description": "Account ID и API-токен с правом Workers AI.",
+        "data": {
+          "account_id": "Account ID",
+          "api_token": "API-токен"
+        }
+      },
+      "reconfigure": {
+        "title": "Обновить ключи Cloudflare",
+        "data": {
+          "account_id": "Account ID",
+          "api_token": "API-токен"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Неверный токен или нет прав Workers AI",
+      "cannot_connect": "Не удалось связаться с Cloudflare"
+    },
+    "abort": {
+      "single_instance_allowed": "Интеграция уже настроена",
+      "reconfigure_successful": "Ключи обновлены"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры генерации",
+        "description": "Размер применяется только к FLUX.2 klein, число шагов — только к FLUX.1 schnell.",
+        "data": {
+          "model": "Модель",
+          "width": "Ширина, px",
+          "height": "Высота, px",
+          "steps": "Шаги (schnell, 1–8)"
+        }
+      }
+    }
+  }
+}

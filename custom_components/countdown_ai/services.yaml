@@ -1,0 +1,46 @@
+generate:
+  fields:
+    name:
+      required: true
+      example: countdown_main_abc123
+      selector:
+        text:
+    prefix:
+      required: true
+      example: countdown_main
+      selector:
+        text:
+    prompt:
+      required: true
+      example: cozy mountain house at sunset
+      selector:
+        text:
+          multiline: true
+    model:
+      required: false
+      selector:
+        select:
+          options:
+            - flux-1-schnell
+            - flux-2-klein-4b
+    width:
+      required: false
+      selector:
+        number:
+          min: 256
+          max: 1920
+          mode: box
+    height:
+      required: false
+      selector:
+        number:
+          min: 256
+          max: 1920
+          mode: box
+    steps:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: box
