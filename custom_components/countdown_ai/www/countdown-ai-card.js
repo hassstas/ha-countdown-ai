@@ -180,9 +180,10 @@ class CountdownAiCard extends HTMLElement {
     const c = this._config;
     const n = this._daysLeft();
     let text;
-    if (n > 0) text = `${n} ${this._plural(n)}`;
-    else if (n === 0) text = "Сегодня!";
-    else text = `Прошло ${-n} ${this._plural(n)}`;
+    // if (n > 0) text = `${n} ${this._plural(n)}`;
+    // else if (n === 0) text = "Сегодня!";
+    // else text = `Прошло ${-n} ${this._plural(n)}`;
+    text = `Сегодня пьём чай номер ${n}`
 
     const esc = (s) => String(s).replace(/[&<>"]/g, (ch) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -217,7 +218,7 @@ class CountdownAiCard extends HTMLElement {
           <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 16px 16px;
             background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;">
             <div style="font-size:2.4em;font-weight:700;line-height:1.1">${esc(text)}</div>
-            <div style="opacity:.8">до ${esc(c.date)}${c.label ? " — " + esc(c.label) : ""}</div>
+            <!-- <div style="opacity:.8">до ${esc(c.date)}${c.label ? " — " + esc(c.label) : ""}</div> -->
           </div>
         </div>
       </ha-card>`;
