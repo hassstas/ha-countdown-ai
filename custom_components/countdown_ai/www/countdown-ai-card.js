@@ -73,8 +73,8 @@ class CountdownAiCard extends HTMLElement {
     const n = this._daysLeft();
     const values = { days: Math.abs(n), date: c.date };
     let prompt = c.prompt;
-    const hasPlaceholder = /\{(days|date|label)\}/.test(prompt);
-    prompt = prompt.replace(/\{(days|date|label)\}/g, (_, k) => values[k]);
+    const hasPlaceholder = /\{(days|date)\}/.test(prompt);
+    prompt = prompt.replace(/\{(days|date)\}/g, (_, k) => values[k]);
     if (!hasPlaceholder && c.add_days_to_prompt !== false) {
       prompt += n === 0
         ? ', big bold text "TODAY"'
@@ -178,14 +178,16 @@ class CountdownAiCard extends HTMLElement {
     this._built = true;
     const c = this._config;
     const n = this._daysLeft();
+    const values = { days: Math.abs(n), date: c.date };
     let text = c.title;
     // if (n > 0) text = `${n} ${this._plural(n)}`;
     // else if (n === 0) text = "Сегодня!";
     // else text = `Прошло ${-n} ${this._plural(n)}`;
     // text = `Сегодня пьём чай номер ${n}`
 
-    const hasPlaceholder = /\{(days|date|label)\}/.test(text);
-    text = text.replace(/\{(days|date|label)\}/g, (_, k) => values[k]);
+
+    // const hasPlaceholder = /\{(days|date)\}/.test(text);
+    text = text.replace(/\{(days|date)\}/g, (_, k) => values[k]);
     // if (!hasPlaceholder) {
     //   prompt += n === 0
     //     ? ', big bold text "TODAY"'
