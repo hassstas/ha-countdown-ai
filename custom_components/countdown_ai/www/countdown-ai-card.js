@@ -202,14 +202,6 @@ class CountdownAiCard extends HTMLElement {
       ? `height:${rows * 56 + (rows - 1) * 8}px;`
       : "aspect-ratio:16 / 9;";
 
-    const title = String(c.title || "").trim();
-    const titleHtml = title
-      ? `<div style="position:absolute;top:0;left:0;right:0;padding:12px 16px 28px;
-           background:linear-gradient(rgba(0,0,0,.65),transparent);color:#fff;
-           font-size:1.2em;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.6);">
-           ${esc(title)}</div>`
-      : "";
-
     this.innerHTML = `
       <ha-card style="overflow:hidden;">
         <div id="wrap" style="position:relative;${sizeStyle}background:#222;">
@@ -220,7 +212,6 @@ class CountdownAiCard extends HTMLElement {
             <div style="width:44px;height:44px;border:4px solid rgba(255,255,255,.3);
               border-top-color:#fff;border-radius:50%;animation:cdai-spin 1s linear infinite;"></div>
           </div>
-          ${titleHtml}
           <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 16px 16px;
             background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;">
             <div style="font-size:1.6em;font-weight:700;line-height:1.1">${esc(text)}</div>
