@@ -178,12 +178,19 @@ class CountdownAiCard extends HTMLElement {
     this._built = true;
     const c = this._config;
     const n = this._daysLeft();
-    let text;
+    let text = c.title;
     // if (n > 0) text = `${n} ${this._plural(n)}`;
     // else if (n === 0) text = "Сегодня!";
     // else text = `Прошло ${-n} ${this._plural(n)}`;
     // text = `Сегодня пьём чай номер ${n}`
-    text = c.label;
+
+    const hasPlaceholder = /\{(days|date|label)\}/.test(text);
+    text = text.replace(/\{(days|date|label)\}/g, (_, k) => values[k]);
+    // if (!hasPlaceholder) {
+    //   prompt += n === 0
+    //     ? ', big bold text "TODAY"'
+    //     : `, big bold text "${Math.abs(n)}"`;
+    // }
 
     const esc = (s) => String(s).replace(/[&<>"]/g, (ch) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
