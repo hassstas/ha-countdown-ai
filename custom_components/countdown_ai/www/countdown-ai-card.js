@@ -221,9 +221,6 @@ class CountdownAiCard extends HTMLElement {
               border-top-color:#fff;border-radius:50%;animation:cdai-spin 1s linear infinite;"></div>
           </div>
           ${titleHtml}
-          <div id="status" style="display:none;position:absolute;top:${title ? 44 : 8}px;
-            left:16px;right:16px;font-size:.8em;color:#fff;opacity:.85;
-            text-shadow:0 1px 3px rgba(0,0,0,.8);"></div>
           <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 16px 16px;
             background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;">
             <div style="font-size:1.6em;font-weight:700;line-height:1.1">${esc(text)}</div>
