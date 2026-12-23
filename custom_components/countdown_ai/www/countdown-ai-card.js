@@ -10,7 +10,6 @@ class CountdownAiCard extends HTMLElement {
       id: "main",
       title: "Обратный отсчёт",
       date: d.toISOString().slice(0, 10),
-      label: "",
       prompt: "cozy mountain house at winter sunset, digital painting",
       rows: 4,
       add_days_to_prompt: true,
@@ -72,7 +71,7 @@ class CountdownAiCard extends HTMLElement {
   _buildPrompt() {
     const c = this._config;
     const n = this._daysLeft();
-    const values = { days: Math.abs(n), date: c.date, label: c.label || "" };
+    const values = { days: Math.abs(n), date: c.date };
     let prompt = c.prompt;
     const hasPlaceholder = /\{(days|date|label)\}/.test(prompt);
     prompt = prompt.replace(/\{(days|date|label)\}/g, (_, k) => values[k]);
@@ -183,7 +182,8 @@ class CountdownAiCard extends HTMLElement {
     // if (n > 0) text = `${n} ${this._plural(n)}`;
     // else if (n === 0) text = "Сегодня!";
     // else text = `Прошло ${-n} ${this._plural(n)}`;
-    text = `Сегодня пьём чай номер ${n}`
+    // text = `Сегодня пьём чай номер ${n}`
+    text = c.label;
 
     const esc = (s) => String(s).replace(/[&<>"]/g, (ch) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -217,8 +217,7 @@ class CountdownAiCard extends HTMLElement {
             text-shadow:0 1px 3px rgba(0,0,0,.8);"></div>
           <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 16px 16px;
             background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;">
-            <div style="font-size:2.4em;font-weight:700;line-height:1.1">${esc(text)}</div>
-            <!-- <div style="opacity:.8">до ${esc(c.date)}${c.label ? " — " + esc(c.label) : ""}</div> -->
+            <div style="font-size:1.6em;font-weight:700;line-height:1.1">${esc(text)}</div>
           </div>
         </div>
       </ha-card>`;
@@ -260,7 +259,6 @@ class CountdownAiCardEditor extends HTMLElement {
       { name: "id", selector: { text: {} } },
       { name: "title", selector: { text: {} } },
       { name: "date", required: true, selector: { date: {} } },
-      { name: "label", selector: { text: {} } },
       { name: "prompt", required: true, selector: { text: { multiline: true } } },
       { name: "rows", selector: { number: { min: 0, max: 20, step: 1, mode: "box" } } },
       { name: "add_days_to_prompt", selector: { boolean: {} } },
@@ -277,7 +275,6 @@ class CountdownAiCardEditor extends HTMLElement {
     id: "ID карточки (латиница, уникальный)",
     title: "Заголовок поверх картинки (пусто — скрыть)",
     date: "Целевая дата",
-    label: "Подпись (необязательно)",
     prompt: "Промпт ({days}, {date}, {label}), лучше на английском",
     rows: "Высота в строках (0 — авто, 16:9)",
     add_days_to_prompt: "Автоматически добавлять число в промпт",
